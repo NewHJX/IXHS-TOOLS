@@ -1,0 +1,7 @@
+# 运行态数据（含采集结果与 xsec_token），不入库
+server/state.json
+
+# 临时文件
+*.tmp
+*.log
+.DS_Store

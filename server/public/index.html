@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小红书抓取助手 · 控制台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">小</div>
+        <div>
+          <h1>小红书抓取助手</h1>
+          <p>本地控制台 · 数据由浏览器插件采集</p>
+        </div>
+      </div>
+      <div id="plugin-badge" class="badge badge-off">插件未连接</div>
+    </header>
+
+    <div class="layout">
+      <!-- 左侧操作面板 -->
+      <aside class="panel">
+        <h2>新建任务</h2>
+
+        <label class="field">
+          <span>搜索关键字</span>
+          <input id="keyword" type="text" placeholder="如：全民K歌电脑版">
+        </label>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>排序依据</span>
+            <select id="filter-sort">
+              <option value="">不限</option>
+              <option value="综合">综合</option>
+              <option value="最新">最新</option>
+              <option value="最多点赞">最多点赞</option>
+              <option value="最多评论">最多评论</option>
+              <option value="最多收藏">最多收藏</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>发布时间</span>
+            <select id="filter-time">
+              <option value="">不限</option>
+              <option value="一天内">一天内</option>
+              <option value="一周内">一周内</option>
+              <option value="半年内">半年内</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>笔记类型</span>
+            <select id="filter-type">
+              <option value="">不限</option>
+              <option value="视频">视频</option>
+              <option value="图文">图文</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>搜索范围</span>
+            <select id="filter-scope">
+              <option value="">不限</option>
+              <option value="已看过">已看过</option>
+              <option value="未看过">未看过</option>
+              <option value="已关注">已关注</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>位置距离</span>
+            <select id="filter-location">
+              <option value="">不限</option>
+              <option value="同城">同城</option>
+              <option value="附近">附近</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>最多帖子数（留空=全部）</span>
+            <input id="max-count" type="number" min="0" placeholder="不限">
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-start" class="btn btn-primary">开始任务</button>
+          <button id="btn-stop" class="btn btn-danger" disabled>停止</button>
+        </div>
+
+        <div id="hint" class="hint"></div>
+
+        <div class="status-box">
+          <div class="status-line"><span>状态</span><strong id="st-status">空闲</strong></div>
+          <div class="status-line"><span>阶段</span><strong id="st-phase">-</strong></div>
+          <div class="status-line"><span>进度</span><strong id="st-progress">0 / 0</strong></div>
+          <div class="status-line"><span>消息</span><strong id="st-message">-</strong></div>
+          <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+        </div>
+      </aside>
+
+      <!-- 右侧结果区 -->
+      <section class="results-pane">
+        <div class="results-head">
+          <h2>采集结果 <span id="result-count" class="count">0</span></h2>
+          <div class="export-row">
+            <button id="btn-json" class="btn btn-ghost">导出 JSON</button>
+            <button id="btn-csv" class="btn btn-ghost">导出 CSV</button>
+            <button id="btn-copy" class="btn btn-ghost">复制 JSON</button>
+            <button id="btn-reset" class="btn btn-ghost">清空</button>
+          </div>
+        </div>
+        <div id="results" class="results"></div>
+        <div id="empty" class="empty">暂无数据，填写关键字并开始任务</div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
